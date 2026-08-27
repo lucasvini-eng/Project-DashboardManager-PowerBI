@@ -3,50 +3,204 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Dashboards | Power BI</title>
+        <title>Lucas Vinicius | Data Engineer & Power BI Dashboards</title>
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="css/style-main.css">
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-        <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.0.3/src/regular/style.css"/>
+        <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+        <script src="https://cdn.tailwindcss.com"></script>
         <script src="https://unpkg.com/@phosphor-icons/web"></script>
-        <script src="js/script.js" defer></script>
+        <link rel="stylesheet" href="src/css/style-main.css">
+        <script src="tailwind.config.js" defer></script>
+        <script src="src/js/script.js" defer></script>
     </head>
-<body>
-   <div class="wrapper">
-        <aside id="sidebar" class="p-4 d-flex flex-column">
 
-            <div class="mb-2 p-3 rounded-4 border d-flex align-items-center gap-3" style="border-color: #935518 !important;">
-                <img src="/lveProject-001-DashboardManager-PowerBI/assets/icons/profile.jpeg" 
-                     alt="Foto de Perfil" 
-                     class="rounded-circle" 
-                     style="width:48px;height:48px;object-fit:cover;">
-                <div>
-                    <div class="fw-bold">Lucas Vinicius</div>
-                    <div class="fw-bold">Data Engineer</div>
-                    <div class="small fw-bold" style="color: #935518;">Microsoft Power BI</div>
+<body class="bg-black text-slate-200 font-sans h-full antialiased flex flex-col overflow-x-hidden selection:bg-brand-500 selection:text-white">
+
+    <div class="flex h-screen w-full overflow-hidden bg-black">
+
+        <!-- Mobile Overlay Backdrop -->
+        <div id="sidebar-backdrop" 
+             onclick="toggleSidebar(false)"
+             class="fixed inset-0 bg-black/80 backdrop-blur-sm z-40 lg:hidden hidden transition-opacity duration-300">
+        </div>
+
+        <!-- Sidebar Navigation -->
+        <aside id="sidebar" 
+               class="fixed lg:static inset-y-0 left-0 z-50 w-80 bg-black border-r border-dark-border flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out shadow-2xl lg:shadow-none">
+            
+            <!-- Sidebar Header / Profile Card -->
+            <div class="p-4 border-b border-dark-border">
+                <div class="relative bg-gradient-to-br from-dark-card to-black border border-brand-500/30 hover:border-brand-500/60 transition-colors rounded-2xl p-4 shadow-lg group">
+                    <div class="flex items-center gap-3.5">
+                        <div class="relative">
+                            <img src="/assets/icons/profile.jpeg" 
+                                 onerror="this.onerror=null; this.src='https://placehold.co/100x100/12141d/935518?text=LV';" 
+                                 alt="Foto de Lucas Vinicius" 
+                                 class="w-8 h-8 rounded-xl object-cover ring-2 ring-brand-500/50 group-hover:ring-brand-500 transition-all shadow-md">
+                            <span class="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-emerald-500 border-2 border-dark-sidebar rounded-full" title="Disponível para Projetos"></span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center gap-1.5">
+                                <h1 class="font-bold text-white text-base truncate group-hover:text-brand-300 transition-colors">Lucas Vinicius</h1>
+                                <i class="ph ph-seal-check-fill text-brand-500 text-sm" title="Verificado"></i>
+                            </div>
+                            <p class="text-xs text-slate-400 font-medium truncate">Data Engineer</p>
+                            <div class="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-brand-500/10 text-brand-400 border border-brand-500/20">
+                                <i class="ph ph-chart-bar font-bold"></i> Power BI Specialist
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
-            
-            <div id="dashboard-links" class="flex-grow-1"></div>
 
-            <div class="mt-auto pt-3 border-top border-secondary">
-                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=vinidev.eng@gmail.com&su=Olá,+vamos fechar um projeto..." target="_blank"><i class="ph ph-envelope"></i> vinidev.eng@gmail.com</a>
-                <a href="https://www.linkedin.com/in/lucas-vinicius-ds" class="social-link"><i class="ph ph-linkedin-logo"></i> LinkedIn</a>
+            <!-- Dashboard Search & Categories Filter -->
+            <div class="px-4 pt-4 pb-2 space-y-3">
+                <div class="relative">
+                    <i class="ph ph-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-base"></i>
+                    <input type="text" 
+                           id="search-input" 
+                           oninput="filterDashboards()"
+                           placeholder="Buscar dashboard ou tag..." 
+                           class="w-full bg-black border border-dark-border rounded-xl pl-9 pr-3 py-2 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-brand-500 transition-colors">
+                </div>
+
+                <div class="flex items-center justify-between text-xs text-slate-400 font-medium px-1 pt-1">
+                    <span class="uppercase tracking-wider text-[10px] font-semibold text-slate-500">Relatórios Disponíveis</span>
+                    <span id="dashboard-count-badge" class="bg-dark-card border border-dark-border px-2 py-0.5 rounded-full text-[10px] text-brand-400">0</span>
+                </div>
+            </div>
+
+            <!-- Dashboard Links List -->
+            <div class="flex-1 overflow-y-auto px-4 py-2 space-y-2" id="dashboard-links">
+                <!-- Dynamically populated by JS -->
+            </div>
+
+            <!-- Sidebar Footer / Contact & Links -->
+            <div class="p-4 border-t border-dark-border bg-dark-sidebar/50 space-y-2">
+                <button onclick="copyToClipboard('vinidev.eng@gmail.com', 'E-mail copiado para a área de transferência!')" 
+                        class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:text-white bg-dark-card/60 hover:bg-dark-hover border border-dark-border hover:border-brand-500/40 transition-all group">
+                    <div class="flex items-center gap-2.5 truncate">
+                        <i class="ph ph-envelope text-brand-400 text-base group-hover:scale-110 transition-transform"></i>
+                        <span class="truncate">vinidev.eng@gmail.com</span>
+                    </div>
+                    <i class="ph ph-copy text-slate-500 group-hover:text-brand-400 transition-colors"></i>
+                </button>
+
+                <a href="https://www.linkedin.com/in/lucas-vinicius-ds" 
+                   target="_blank" 
+                   rel="noopener noreferrer" 
+                   class="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:text-white bg-dark-card/60 hover:bg-dark-hover border border-dark-border hover:border-brand-500/40 transition-all group">
+                    <div class="flex items-center gap-2.5">
+                        <i class="ph ph-linkedin-logo text-blue-400 text-base group-hover:scale-110 transition-transform"></i>
+                        <span>LinkedIn Profile</span>
+                    </div>
+                    <i class="ph ph-arrow-up-right text-slate-500 group-hover:text-white transition-colors"></i>
+                </a>
             </div>
         </aside>
 
-        <main class="bg-black flex-grow-1 p-3 p-md-5">
-            <button class="btn btn-dark d-lg-none mb-3" onclick="toggleSidebar()">
-                <i class="ph ph-list"></i> Menu
-            </button>
-            <div class="bg-white rounded-4 shadow-sm border p-2">
-                <iframe id="dashboard-iframe" title="Dashboard"></iframe>
+        <!-- Main Content Viewport -->
+        <main class="flex-1 flex flex-col h-full min-w-0 bg-black relative overflow-hidden">
+            
+            <!-- Top Navigation & Controls Header -->
+            <header class="h-16 border-b border-dark-border bg-black/90 backdrop-blur-md px-4 lg:px-6 flex items-center justify-between gap-4 z-30">
+                
+                <!-- Left Header: Mobile Toggle & Active Dashboard Info -->
+                <div class="flex items-center gap-3 min-w-0">
+                    <button onclick="toggleSidebar(true)" 
+                            class="lg:hidden p-2 rounded-xl bg-dark-card border border-dark-border text-slate-300 hover:text-white hover:border-brand-500 focus:outline-none transition-colors"
+                            title="Abrir Menu">
+                        <i class="ph ph-list text-xl"></i>
+                    </button>
+
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2">
+                            <span id="active-dash-icon" class="text-brand-400 text-lg flex items-center">
+                                <i class="ph ph-chart-bar"></i>
+                            </span>
+                            <h2 id="active-dash-title" class="font-bold text-white text-base lg:text-lg truncate">
+                                Carregando...
+                            </h2>
+                            <span id="active-dash-category" class="hidden sm:inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold bg-dark-card border border-dark-border text-slate-400">
+                                Geral
+                            </span>
+                        </div>
+                        <p id="active-dash-desc" class="text-xs text-slate-400 truncate hidden md:block">
+                            Selecione um relatório na lista lateral para visualizar os dados.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right Header Controls -->
+                <div class="flex items-center gap-2 shrink-0">
+                    
+                    <!-- Tag Pill Badges (Desktop) -->
+                    <div id="active-dash-tags" class="hidden xl:flex items-center gap-1.5 mr-2">
+                        <!-- Dynamic Tags -->
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <button onclick="reloadDashboard()" 
+                            class="p-2.5 rounded-xl bg-dark-card hover:bg-dark-hover border border-dark-border text-slate-300 hover:text-white hover:border-brand-500/50 transition-all text-sm flex items-center gap-1.5"
+                            title="Recarregar Dashboard">
+                        <i class="ph ph-arrows-clockwise text-base"></i>
+                        <span class="hidden sm:inline text-xs font-medium">Recarregar</span>
+                    </button>
+
+                    <a id="external-link-btn" 
+                       href="#" 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="p-2.5 rounded-xl bg-dark-card hover:bg-dark-hover border border-dark-border text-slate-300 hover:text-white hover:border-brand-500/50 transition-all text-sm flex items-center gap-1.5"
+                       title="Abrir em nova aba">
+                        <i class="ph ph-arrow-square-out text-base"></i>
+                        <span class="hidden sm:inline text-xs font-medium">Abrir Aba</span>
+                    </a>
+
+                    <button onclick="toggleFullscreen()" 
+                            class="p-2.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white shadow-lg shadow-brand-500/20 transition-all text-sm flex items-center gap-1.5 font-semibold"
+                            title="Expandir Tela Cheia">
+                        <i class="ph ph-corners-out text-base"></i>
+                        <span class="hidden md:inline text-xs">Tela Cheia</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Dashboard Frame Viewer Container -->
+            <div class="flex-1 p-3 lg:p-5 flex flex-col min-h-0 relative">
+                
+                <div id="iframe-wrapper" class="w-full h-full bg-dark-card rounded-2xl border border-dark-border overflow-hidden shadow-2xl relative flex flex-col">
+                    
+                    <!-- Skeleton / Loader Indicator -->
+                    <div id="iframe-loader" class="absolute inset-0 z-20 skeleton flex flex-col items-center justify-center gap-3 p-6">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-500/20 border border-brand-500/40 flex items-center justify-center text-brand-400 animate-bounce">
+                            <i class="ph ph-chart-pie-slice text-2xl"></i>
+                        </div>
+                        <div class="text-center space-y-1">
+                            <p class="text-sm font-semibold text-slate-200">Carregando Painel Power BI...</p>
+                            <p class="text-xs text-slate-500">Aguarde alguns segundos para a renderização completa.</p>
+                        </div>
+                    </div>
+
+                    <!-- Power BI Embed Iframe -->
+                    <iframe id="dashboard-iframe" 
+                            title="Dashboard Power BI"
+                            class="w-full h-full border-0 relative z-10 opacity-0 transition-opacity duration-500"
+                            onload="hideIframeLoader()"
+                            allowFullScreen="true">
+                    </iframe>
+                </div>
             </div>
+
+            <!-- Toast Notification Container -->
+            <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+                <div class="bg-dark-card border border-brand-500/50 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3">
+                    <i class="ph ph-check-circle text-emerald-400 text-xl"></i>
+                    <span id="toast-message" class="text-xs font-medium">Ação concluída com sucesso!</span>
+                </div>
+            </div>
+
         </main>
     </div>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
