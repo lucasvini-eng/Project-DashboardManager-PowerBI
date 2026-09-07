@@ -1,5 +1,14 @@
 // Dashboards Database Configuration
         const DASHBOARDS = [
+             { 
+                id: 'RH', 
+                name: 'Gestão de Pessoas', 
+                category: 'RH',
+                icon: 'ph-users-three',
+                description: 'Análise estratégica de indicadores de RH, quadro de colaboradores, admissões, desligamentos, absenteísmo, turnover e perfil da força de trabalho.',
+                tags: ['RH', 'People Analytics', 'Power BI'],
+                url: 'https://app.powerbi.com/view?r=eyJrIjoiOTcwMzZjNGItMDMxMC00MzkwLTkxOWEtM2U3NmQ4MGVkODY5IiwidCI6IjY1OWNlMmI4LTA3MTQtNDE5OC04YzM4LWRjOWI2MGFhYmI1NyJ9' 
+                },
             { 
                 id: 'Marketing', 
                 name: 'Marketing & Performance', 
